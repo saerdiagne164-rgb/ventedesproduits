@@ -5,72 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ma Boutique - E-commerce</title>
+    <meta name="theme-color" content="#101b35">
+    <meta name="description" content="Découvrez les smartphones et tablettes sélectionnés par SAER SHOP, votre boutique électronique.">
+    <title>SAER SHOP — Votre boutique électronique</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #f5f6fa;
-        }
-
-        .navbar-brand {
-            font-weight: bold;
-        }
-
-        .accueil {
-            background-color: #212529;
-            color: white;
-            padding: 65px 20px;
-            text-align: center;
-        }
-
-        .produit-card {
-            border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .produit-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-        }
-
-        .produit-card img {
-            height: 220px;
-            object-fit: cover;
-        }
-
-        .prix {
-            color: #198754;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        footer {
-            background: #212529;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            margin-top: 50px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
 <!-- ÉTAPE 1 : NAVIGATION -->
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark site-nav">
     <div class="container">
 
         <a class="navbar-brand" href="#accueil">SAER SHOP</a>
 
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#menu">
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Ouvrir le menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -109,46 +66,41 @@
 <!-- ACCUEIL -->
 
 <section class="accueil" id="accueil">
-
-    <h1>Bienvenue chez SAER SHOP</h1>
-
-    <p>Découvrez nos meilleurs produits électroniques.</p>
-
-    <a href="#produits" class="btn btn-success mt-3">
-        Découvrir nos produits
-    </a>
+    <div class="container hero-content">
+        <p class="hero-eyebrow">LA TECHNOLOGIE, AU BON ENDROIT</p>
+        <h1>Le meilleur de la tech.<br><span>Juste pour vous.</span></h1>
+        <p class="hero-description">Des smartphones et tablettes choisis avec soin, à des prix qui vous donnent envie de vous faire plaisir.</p>
+        <a href="#produits" class="btn hero-button">Découvrir la sélection <span aria-hidden="true">→</span></a>
+        <div class="hero-points" aria-label="Nos engagements">
+            <span><strong>✓</strong> Sélection de qualité</span>
+            <span><strong>✓</strong> Prix en FCFA</span>
+            <span><strong>✓</strong> Contact simple</span>
+        </div>
+    </div>
 
 </section>
 
 
 <!-- ÉTAPE 3 : CATÉGORIES -->
 
-<section class="container mt-5" id="categories">
+<section class="container categories-section" id="categories">
 
-    <h2 class="text-center mb-4">Nos catégories</h2>
+    <p class="section-kicker text-center">TROUVEZ VOTRE BONHEUR</p>
+    <h2 class="section-title text-center mb-4">Explorer la boutique</h2>
 
-    <div class="text-center">
+    <div class="category-filters text-center" role="group" aria-label="Filtrer les produits">
 
-        <button class="btn btn-dark m-1 filtre" data-categorie="tous">
+        <button class="btn filtre active" data-categorie="tous" aria-pressed="true">
             Tous
         </button>
 
-        <button class="btn btn-outline-dark m-1 filtre" data-categorie="telephone">
-            Téléphones
+        <button class="btn filtre" data-categorie="telephone" aria-pressed="false">
+            Smartphones
         </button>
 
-        <button class="btn btn-outline-dark m-1 filtre" data-categorie="tablette">
+        <button class="btn filtre" data-categorie="tablette" aria-pressed="false">
             Tablettes
         </button>
-
-        <button class="btn btn-outline-dark m-1 filtre" data-categorie="ordinateur">
-            Ordinateurs
-        </button>
-
-        <button class="btn btn-outline-dark m-1 filtre" data-categorie="accessoire">
-            Accessoires
-        </button>
-
     </div>
 
 </section>
@@ -156,9 +108,15 @@
 
 <!-- ÉTAPE 2 : CARDS DES PRODUITS -->
 
-<section class="container mt-5" id="produits">
+<section class="container products-section" id="produits">
 
-    <h2 class="text-center mb-4">Nos produits</h2>
+    <div class="products-heading">
+        <div>
+            <p class="section-kicker">NOS COUPS DE CŒUR</p>
+            <h2 class="section-title mb-0">La sélection SAER SHOP</h2>
+        </div>
+        <span class="selection-note">Des essentiels qui font la différence.</span>
+    </div>
 
     <div class="row g-4" id="listeProduits">
 
@@ -169,22 +127,25 @@
 
             <div class="card produit-card h-100">
 
-                <img src="images/iphone.jpg"
-                    class="card-img-top" alt="iPhone">
-
+                <div class="product-image">
+                    <span class="product-tag">Populaire</span>
+                    <img src="images/iphone.jpg"
+                        class="card-img-top" alt="Smartphone iPhone">
+                </div>
                 <div class="card-body">
 
-                    <h5 class="card-title">iPhone</h5>
+                    <p class="product-category">SMARTPHONE</p>
+                    <h3 class="card-title">iPhone</h3>
 
                     <p class="card-text">
                         Smartphone Apple avec un design élégant
                         et un appareil photo performant.
                     </p>
 
-                    <p class="prix">450 000 FCFA</p>
+                    <p class="prix">450 000 <span>FCFA</span></p>
 
-                    <button class="btn btn-success w-100 ajouter">
-                        Ajouter au panier
+                    <button class="btn btn-success w-100 ajouter" type="button">
+                        Ajouter au panier <span aria-hidden="true">+</span>
                     </button>
 
                 </div>
@@ -199,22 +160,26 @@
 
             <div class="card produit-card h-100">
 
-                <img src="images/ipad.jpg"
-                    class="card-img-top" alt="iPad">
+                <div class="product-image">
+                    <span class="product-tag">Pour travailler & créer</span>
+                    <img src="images/ipad.jpg"
+                        class="card-img-top" alt="Tablette iPad">
+                </div>
 
                 <div class="card-body">
 
-                    <h5 class="card-title">iPad</h5>
+                    <p class="product-category">TABLETTE</p>
+                    <h3 class="card-title">iPad</h3>
 
                     <p class="card-text">
                         Tablette tactile idéale pour étudier,
                         travailler et regarder des vidéos.
                     </p>
 
-                    <p class="prix">300 000 FCFA</p>
+                    <p class="prix">300 000 <span>FCFA</span></p>
 
-                    <button class="btn btn-success w-100 ajouter">
-                        Ajouter au panier
+                    <button class="btn btn-success w-100 ajouter" type="button">
+                        Ajouter au panier <span aria-hidden="true">+</span>
                     </button>
 
                 </div>
@@ -225,26 +190,30 @@
         <!-- PRODUIT 3 -->
 
         <div class="col-md-6 col-lg-3 produit"
-            data-categorie="ordinateur">
+            data-categorie="telephone">
 
             <div class="card produit-card h-100">
 
-                <img src="images/samsung.jpg"
-                    class="card-img-top" alt="Samsung Galaxy">
+                <div class="product-image">
+                    <span class="product-tag">Autonomie au top</span>
+                    <img src="images/samsung.jpg"
+                        class="card-img-top" alt="Smartphone Samsung Galaxy">
+                </div>
 
                 <div class="card-body">
 
-                    <h5 class="card-title">Samsung Galaxy</h5>
+                    <p class="product-category">SMARTPHONE</p>
+                    <h3 class="card-title">Samsung Galaxy</h3>
 
                     <p class="card-text">
                        smartphone Android avec un écran AMOLED
                         et une batterie longue durée.
                     </p>
 
-                    <p class="prix">75 000 FCFA</p>
+                    <p class="prix">75 000 <span>FCFA</span></p>
 
-                    <button class="btn btn-success w-100 ajouter">
-                        Ajouter au panier
+                    <button class="btn btn-success w-100 ajouter" type="button">
+                        Ajouter au panier <span aria-hidden="true">+</span>
                     </button>
 
                 </div>
@@ -255,26 +224,30 @@
         <!-- PRODUIT 4 -->
 
         <div class="col-md-6 col-lg-3 produit"
-            data-categorie="accessoire">
+            data-categorie="telephone">
 
             <div class="card produit-card h-100">
 
-                <img src="images/tecno.jpg"
-                    class="card-img-top" alt="Casque audio">
+                <div class="product-image">
+                    <span class="product-tag">Petit prix</span>
+                    <img src="images/tecno.jpg"
+                        class="card-img-top" alt="Smartphone Tecno">
+                </div>
 
                 <div class="card-body">
 
-                    <h5 class="card-title">Tecno</h5>
+                    <p class="product-category">SMARTPHONE</p>
+                    <h3 class="card-title">Tecno</h3>
 
                     <p class="card-text">
                        téléphone Android avec un bon rapport qualité-prix,
                         idéal pour les utilisateurs à budget limité.
                     </p>
 
-                    <p class="prix">35 000 FCFA</p>
+                    <p class="prix">35 000 <span>FCFA</span></p>
 
-                    <button class="btn btn-success w-100 ajouter">
-                        Ajouter au panier
+                    <button class="btn btn-success w-100 ajouter" type="button">
+                        Ajouter au panier <span aria-hidden="true">+</span>
                     </button>
 
                 </div>
@@ -288,11 +261,12 @@
 
 <!-- ÉTAPE 4 : PANIER -->
 
-<section class="container mt-5" id="panier">
+<section class="container cart-section" id="panier">
 
-    <h2 class="mb-4">Mon panier</h2>
+    <p class="section-kicker">VOTRE SÉLECTION</p>
+    <h2 class="section-title mb-4">Mon panier</h2>
 
-    <div class="card p-3">
+    <div class="card cart-card p-3">
 
         <ul class="list-group list-group-flush" id="listePanier">
 
@@ -313,15 +287,19 @@
 
 <!-- CONTACT -->
 
-<section class="container mt-5 text-center" id="contact">
+<section class="contact-section text-center" id="contact">
+    <div class="container">
 
-    <h2>Contactez-nous</h2>
+    <p class="section-kicker">UNE QUESTION ?</p>
+    <h2 class="section-title">On est là pour vous.</h2>
 
     <p>Pour toute information sur nos produits, contactez-nous.</p>
 
-    <a href="https://api.whatsapp.com/send/?text=Login&type=custom_url&app_absent=0 class="btn btn-dark">
-        Nous contacter
+    <a href="https://api.whatsapp.com/send?text=Bonjour%20SAER%20SHOP%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20produits."
+        class="btn contact-button" target="_blank" rel="noopener noreferrer">
+        Nous écrire sur WhatsApp <span aria-hidden="true">→</span>
     </a>
+    </div>
 
 </section>
 
@@ -353,8 +331,8 @@
 
 <!-- FOOTER -->
 
-<footer>
-    <p class="mb-0">© 2026 SAER SHOP - Tous droits réservés.</p>
+<footer class="site-footer">
+    <p class="mb-0">© 2026 <strong>SAER SHOP</strong> — La technologie, au bon endroit.</p>
 </footer>
 
 
@@ -363,153 +341,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
 
-<!-- ÉTAPE 4 : JAVASCRIPT -->
-
-<script>
-
-// 1. FILTRER LES PRODUITS
-
-const boutonsFiltres = document.querySelectorAll(".filtre");
-const produits = document.querySelectorAll(".produit");
-
-boutonsFiltres.forEach(function(bouton) {
-
-    bouton.addEventListener("click", function() {
-
-        const categorie = bouton.dataset.categorie;
-
-        produits.forEach(function(produit) {
-
-            if (categorie === "tous" ||
-                produit.dataset.categorie === categorie) {
-
-                produit.style.display = "block";
-
-            } else {
-
-                produit.style.display = "none";
-
-            }
-
-        });
-
-    });
-
-});
-
-
-// 2. INITIALISER LE PANIER
-
-let panier = [];
-
-
-// 3. INITIALISER LE TOAST
-
-const toastElement = document.getElementById("notification");
-
-const toast = new bootstrap.Toast(toastElement);
-
-
-// 4. AJOUTER UN PRODUIT AU PANIER
-
-const boutonsAjouter = document.querySelectorAll(".ajouter");
-
-boutonsAjouter.forEach(function(bouton) {
-
-    bouton.addEventListener("click", function() {
-
-        const carte = bouton.closest(".produit");
-
-        const nom = carte.querySelector(".card-title").textContent;
-
-        const prixTexte = carte.querySelector(".prix").textContent;
-
-        const prix = Number(
-            prixTexte.replace("FCFA", "").replace(/\s/g, "")
-        );
-
-        panier.push({
-            nom: nom,
-            prix: prix
-        });
-
-        afficherPanier();
-
-        // Afficher la notification
-
-        document.getElementById("messageToast").textContent =
-            nom + " a été ajouté au panier !";
-
-        toast.show();
-
-    });
-
-});
-
-
-// 5. AFFICHER LE PANIER
-
-function afficherPanier() {
-
-    const listePanier = document.getElementById("listePanier");
-
-    listePanier.innerHTML = "";
-
-    let total = 0;
-
-    if (panier.length === 0) {
-
-        listePanier.innerHTML =
-            '<li class="list-group-item text-muted">Votre panier est vide.</li>';
-
-    }
-
-    panier.forEach(function(produit, index) {
-
-        total += produit.prix;
-
-        const ligne = document.createElement("li");
-
-        ligne.className =
-            "list-group-item d-flex justify-content-between align-items-center";
-
-        const nomPrix = document.createElement("span");
-
-        nomPrix.textContent =
-            produit.nom + " - " +
-            produit.prix.toLocaleString("fr-FR") + " FCFA";
-
-        const boutonSupprimer = document.createElement("button");
-
-        boutonSupprimer.textContent = "Retirer";
-
-        boutonSupprimer.className = "btn btn-danger btn-sm";
-
-        boutonSupprimer.addEventListener("click", function() {
-
-            panier.splice(index, 1);
-
-            afficherPanier();
-
-        });
-
-        ligne.appendChild(nomPrix);
-
-        ligne.appendChild(boutonSupprimer);
-
-        listePanier.appendChild(ligne);
-
-    });
-
-    document.getElementById("totalPanier").textContent =
-        total.toLocaleString("fr-FR");
-
-    document.getElementById("nombrePanier").textContent =
-        panier.length;
-
-}
-
-</script>
+<script src="Js/script.js"></script>
 
 </body>
 </html>
